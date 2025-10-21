@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JAGO COCK • Ayam Geprek — Spicy & Crispy</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --red:#ff3b30;
+      --orange:#ff8a00;
+      --warm:#fff7f5;
+      --dark:#2b0b07;
+      --card-bg: rgba(255,255,255,0.06);
+      font-family: 'Lato', 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      color:var(--warm);
+      /* subtle wooden background (kept but dimmed) */
+      background:
+        linear-gradient(180deg, rgba(20,8,6,0.65), rgba(20,8,6,0.55)),
+        url('Gambar BG/Background\ 1.avif') center/cover fixed;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none}
+
+    header{
+      position:sticky;top:0;z-index:80;
+      display:flex;justify-content:space-between;align-items:center;padding:12px 20px;
+      background:linear-gradient(180deg, rgba(12,6,5,0.65), rgba(12,6,5,0.35));
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--orange));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--dark);font-size:22px;box-shadow:0 10px 30px rgba(255,138,0,0.12)}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:linear-gradient(90deg,var(--red),var(--orange));color:#2b0604;padding:10px 14px;border-radius:12px;font-weight:700;border:none;cursor:pointer;box-shadow:0 14px 32px rgba(255,138,0,0.12)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--warm)}
+
+    .container{max-width:1200px;margin:28px auto;padding:0 20px}
+
+    /* HERO - image + overlay + boxed text to avoid overlap */
+    .hero{
+      display:grid;grid-template-columns:1fr 480px;gap:28px;align-items:center;margin-top:8px;
+    }
+    .hero-visual{
+      position:relative;border-radius:16px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,0.7);
+      min-height:400px;
+    }
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.05) saturate(1.05);}
+
+    /* dark overlay to ensure text readable */
+    .hero-visual::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(180deg,rgba(12,6,5,0.55),rgba(12,6,5,0.35));
+      pointer-events:none;
+    }
+
+    /* boxed content sits above overlay */
+    .hero-content{position:relative;padding:18px;border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.18)); backdrop-filter: blur(4px); box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+    .eyebrow{color:var(--orange);font-weight:800;letter-spacing:1px}
+    h1{font-family:'Poppins',sans-serif;font-size:42px;margin:10px 0 10px;color:#fff;text-shadow:0 8px 28px rgba(0,0,0,0.6)}
+    p.lead{color:rgba(255,255,255,0.95);margin-bottom:18px;font-size:16px}
+
+    .info-row{display:flex;gap:12px;flex-wrap:wrap}
+    .pill{padding:10px;border-radius:10px;background:linear-gradient(90deg,rgba(255,59,48,0.06), rgba(255,138,0,0.03));font-weight:700;color:#fff}
+
+    /* MENU */
+    #menu { margin-top:18px; }
+    .menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:12px}
+    .menu-item{
+      display:flex;gap:14px;align-items:center;padding:14px;border-radius:12px;background:var(--card-bg);backdrop-filter: blur(4px);
+      border:1px solid rgba(255,255,255,0.04);box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+    }
+    .thumb{
+      width:120px;height:120px;border-radius:12px;background-size:cover;background-position:center;flex-shrink:0;border:6px solid rgba(255,255,255,0.04);
+      box-shadow:0 18px 44px rgba(0,0,0,0.6);
+      background-color:#000;
+    }
+    .meta{flex:1}
+    .meta h4{margin:0;font-size:18px;color:#fff}
+    .meta p{margin:6px 0 0;color:rgba(255,255,255,0.92);font-size:13px}
+    .price{font-weight:800;color:var(--orange);font-size:16px}
+    .spicy{font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(255,59,48,0.08);color:var(--red);font-size:13px}
+
+    /* cart */
+    .cart-indicator{position:relative}
+    .cart-count{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;border-radius:999px;padding:6px 8px;font-size:12px;font-weight:700}
+
+    .cart{
+      position:fixed;right:18px;bottom:18px;width:360px;max-width:92%;border-radius:14px;padding:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.12));
+      box-shadow:0 30px 80px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.04);display:none;
+    }
+    .cart h3{margin:0 0 6px;color:#fff}
+    .cart-list{max-height:260px;overflow:auto;margin:8px 0}
+    .cart-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    .qty{display:inline-flex;align-items:center;gap:6px}
+    .small{font-size:13px;color:rgba(255,255,255,0.95)}
+
+    /* footer */
+    footer{margin-top:46px;padding:26px 0;color:rgba(255,255,255,0.84);text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .thumb{width:96px;height:96px}
+      .hero-visual{min-height:300px}
+      .menu-grid{grid-template-columns:1fr}
+      .cart{left:12px;right:12px}
+    }
+
+    /* toast */
+    .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:110px;background:linear-gradient(90deg,var(--red),var(--orange));color:#2b0604;padding:12px 18px;border-radius:40px;box-shadow:0 12px 36px rgba(255,138,0,0.12);display:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">JC</div>
+      <div>
+        <div style="font-weight:800;color:#fff">JAGO COCK</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.9);margin-top:2px">Ayam Geprek • Spicy & Crispy</div>
+      </div>
+    </div>
+
+    <nav>
+      <button class="ghost" onclick="scrollToSection('menu')">Our Menu</button>
+      <button class="ghost" onclick="scrollToSection('about')">Tentang</button>
+
+      <div class="cart-indicator" style="margin-left:8px;">
+        <button class="btn" onclick="toggleCart()">Cart 🧾</button>
+        <div id="cartCount" class="cart-count" style="display:none">0</div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <!-- LEFT: content box (always readable, never overlaps image) -->
+      <div class="hero-content" aria-hidden="false">
+        <div class="eyebrow">HOT & RECOMMENDED</div>
+        <h1>Ayam Geprek <span style="color:var(--red)">Pedasnya Nendang</span></h1>
+        <p class="lead">Crunchy outside, juicy inside — sambal racikan rumah. Pilih level pedasmu & langsung pesan lewat WhatsApp.</p>
+
+        <div class="info-row" style="margin-top:12px">
+          <div class="pill">Diskon 10% First Order</div>
+          <div class="pill">Free Eco-Pack</div>
+        </div>
+
+        <!-- quick menu preview -->
+        <div id="menu" style="margin-top:18px">
+          <h3 style="margin:12px 0 6px;color:#fff">Menu Kami</h3>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px">
+            <input id="search" type="search" placeholder="Search menu..." style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit" oninput="filterMenu()">
+            <select id="spice" onchange="filterMenu()" style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit">
+              <option value="all">All Spice</option>
+              <option value="0">No Spice</option>
+              <option value="1">Level 1</option>
+              <option value="2">Level 2</option>
+              <option value="3">Pedas Banget</option>
+            </select>
+          </div>
+
+          <div class="menu-grid" id="menuGrid" aria-live="polite">
+            <!-- JS will inject menu items here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: hero image (close-up ayam geprek) -->
+      <aside class="hero-visual" aria-hidden="true">
+        <!-- close-up ayam geprek - use a clear ayam geprek image (example Pexels) -->
+        <img id="heroImg" src="https://images.pexels.com/photos/28041446/pexels-photo-28041446.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Ayam Geprek Close-up">
+      </aside>
+    </section>
+
+    <!-- ABOUT & CONTACT -->
+    <section id="about" style="margin-top:32px;display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start">
+      <div style="background:var(--card-bg);padding:18px;border-radius:12px;">
+        <h3 style="margin-top:0;color:#fff">Tentang Jago Cock</h3>
+        <p class="small" style="color:rgba(255,255,255,0.95)">Jago Cock menyajikan ayam geprek dengan tepung super crispy dan sambal racikan rumah. Bahan segar tiap hari, proses higienis, dan porsi pas untuk dinikmati bersama.</p>
+
+        <h4 style="margin-top:14px;color:#fff">Keunggulan</h4>
+        <ul class="small" style="line-height:1.6;color:rgba(255,255,255,0.92)">
+          <li>Level pedas pilihan sesuai selera</li>
+          <li>Paket hemat untuk sharing</li>
+          <li>Free eco-packaging untuk delivery</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--card-bg);padding:16px;border-radius:12px;">
+        <h4 style="margin-top:0;color:#fff">Kontak & Lokasi</h4>
+        <div class="small" style="margin-top:8px">Telepon: <a href="tel:+628123456789" class="small">+62 812-3456-789</a></div>
+        <div class="small">Instagram: <a href="#" onclick="openWhatsApp()" class="small">Jago Cock.id</a></div>
+        <!-- MAP SECTION -->
+<div style="position: relative; margin-top:16px; border-radius:14px; overflow:hidden; box-shadow:0 0 24px rgba(255,138,0,0.25); border:2px solid rgba(255,138,0,0.2)">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.305612017616!2d106.99153027499623!3d-6.223469793759744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698c3d7a8e5e01%3A0xf6c5ab4a2f2b9e3!2sBekasi%20City!5e0!3m2!1sid!2sid!4v1696944836654!5m2!1sid!2sid"
+    width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+  <div style="position:absolute;bottom:8px;right:12px;background:rgba(0,0,0,0.45);padding:4px 10px;border-radius:8px;font-size:12px;color:#fff;font-weight:600;backdrop-filter:blur(4px);">
+    📍 Bekasi City
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-weight:700">JAGO COCK</div>
+      <div class="small">© <span id="year"></span> Jago Cock — Spicy. Crispy. Juicy.</div>
+    </footer>
+  </main>
+
+  <!-- Floating cart -->
+  <aside class="cart" id="cartCard" role="dialog" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3>Keranjang</h3>
+      <button class="ghost" onclick="toggleCart()">Tutup</button>
+    </div>
+
+    <div class="cart-list" id="cartList">
+      <!-- rows -->
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <div>
+        <div class="small">Subtotal</div>
+        <div id="subtotal" style="font-weight:800;color:var(--orange)">Rp 0</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="ghost" onclick="clearCart()">Kosongkan</button>
+        <button class="btn" onclick="checkout()">Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast">Ditambahkan ke keranjang!</div>
+
+  <script>
+    // === CONFIG: ganti nomor WA di sini (format: country + number, tanpa +) ===
+    const WA_NUMBER = '628123456789';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // MENU: saya pakai contoh gambar yang mendekati 'ayam geprek' dari Pexels.
+    // Jika ingin saya ganti pake Freepik premium, sebutkan ya — saya akan update.
+    const MENU = [
+      {id:1,name:'Ayam Geprek Original',desc:'Ayam fillet tepung renyah + sambal khas',price:18000,spice:2,img:'https://images.pexels.com/photos/28041446/pexels-photo-28041446.jpeg?auto=compress&cs=tinysrgb&w=800'},
+      {id:2,name:'Ayam Geprek Keju',desc:'Taburan keju melted yang gurih',price:23000,spice:1,img:'https://img-global.cpcdn.com/recipes/7543008d05b4b282/680x781cq80/ayam-geprek-keju-mozzarella-foto-resep-utama.jpg'},
+      {id:3,name:'Ayam Geprek Sambal Bawang',desc:'Pedas wangi dengan bawang goreng',price:19000,spice:3,img:'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/d69ae3bd-4659-45ba-9097-1f27cba514cc_Go-Biz_20240202_134212.jpeg'},
+      {id:4,name:'Kulit Geprek Crispy',desc:'Extra crunchy untuk pecinta tekstur',price:10000,spice:2,img:'https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/e0b94fd3-7e04-49be-9e57-d166053a21ae_Go-Biz_20201111_200119.jpeg'},
+      {id:5,name:'Paket Hemat 2 Porsi',desc:'2 ayam + 2 nasi + sambal',price:35000,spice:2,img:'https://superapp.id/blog/wp-content/uploads/2021/08/15.-kumparan.jpg'},
+      {id:6,name:'Kol Goreng',desc:'Pelengkap nikmat',price:8000,spice:0,img:'https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1560936071/jknrsstlbcddzacc1w7i.jpg'}
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('jc_cart')||'[]');
+
+    function money(n){ return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+    function renderMenu(list = MENU){
+      const grid = document.getElementById('menuGrid');
+      grid.innerHTML = '';
+      list.forEach(item=>{
+        const el = document.createElement('div');
+        el.className = 'menu-item';
+        el.innerHTML = `
+          <div class="thumb" style="background-image:url('${item.img}')"></div>
+          <div class="meta">
+            <h4>${item.name}</h4>
+            <p class="small">${item.desc}</p>
+            <div style="margin-top:8px;display:flex;gap:8px;align-items:center;justify-content:space-between">
+              <div class="price">${money(item.price)}</div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <div class="spicy">Lv ${item.spice}</div>
+                <button class="btn" onclick="addToCart(${item.id})">Add</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function filterMenu(){
+      const q = document.getElementById('search').value.toLowerCase();
+      const spice = document.getElementById('spice').value;
+      let list = MENU.filter(i=> (i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q)));
+      if(spice !== 'all') list = list.filter(i=> String(i.spice) === spice);
+      renderMenu(list);
+    }
+
+    function saveCart(){ localStorage.setItem('jc_cart', JSON.stringify(cart)); renderCart(); }
+
+    function addToCart(id){
+      const item = MENU.find(i=>i.id===id);
+      const existing = cart.find(c=>c.id===id);
+      if(existing) existing.qty += 1; else cart.push({id:item.id,name:item.name,price:item.price,qty:1});
+      saveCart();
+      showToast('Ditambahkan: ' + item.name);
+      updateCartCount();
+    }
+
+    function renderCart(){
+      const list = document.getElementById('cartList');
+      list.innerHTML = '';
+      if(cart.length === 0){
+        list.innerHTML = '<div class="small">Keranjang kosong — tambahkan menu.</div>';
+      } else {
+        cart.forEach(row=>{
+          const r = document.createElement('div');
+          r.className = 'cart-row';
+          r.innerHTML = `
+            <div style="flex:1">
+              <div style="font-weight:700;color:#fff">${row.name}</div>
+              <div class="small">${money(row.price)} x ${row.qty}</div>
+            </div>
+            <div class="qty">
+              <button class="ghost" onclick="changeQty(${row.id}, -1)">-</button>
+              <div class="small">${row.qty}</div>
+              <button class="ghost" onclick="changeQty(${row.id}, 1)">+</button>
+            </div>
+          `;
+          list.appendChild(r);
+        });
+      }
+      document.getElementById('subtotal').textContent = money(cart.reduce((s,i)=>s+i.price*i.qty,0));
+      updateCartCount();
+    }
+
+    function changeQty(id,delta){
+      const it = cart.find(c=>c.id===id); if(!it) return;
+      it.qty += delta; if(it.qty <= 0) cart = cart.filter(c=>c.id!==id);
+      saveCart();
+    }
+
+    function clearCart(){ if(confirm('Kosongkan keranjang?')){ cart = []; saveCart(); toggleCart(); } }
+
+    function updateCartCount(){
+      const el = document.getElementById('cartCount');
+      const total = cart.reduce((s,i)=>s+i.qty,0);
+      if(total>0){ el.style.display='block'; el.textContent = total; } else { el.style.display='none'; }
+    }
+
+    function toggleCart(){
+      const c = document.getElementById('cartCard');
+      if(c.style.display === 'block'){ c.style.display = 'none'; c.setAttribute('aria-hidden','true'); } else { c.style.display = 'block'; c.setAttribute('aria-hidden','false'); renderCart(); }
+    }
+
+    function checkout(){
+      if(cart.length === 0){ alert('Keranjang kosong. Silakan pilih menu terlebih dahulu.'); return; }
+      const name = prompt('Nama pemesan:'); if(!name) return;
+      const addr = prompt('Alamat / catatan (boleh dikosongkan):');
+      const phone = prompt('Nomor WA/Telepon untuk konfirmasi:'); if(!phone) return;
+      const order = { customer: name, phone, addr, items: cart, subtotal: cart.reduce((s,i)=>s+i.price*i.qty,0) };
+      const text = encodeURIComponent(generateOrderText(order));
+      localStorage.removeItem('jc_cart'); cart = []; renderCart(); toggleCart();
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + text, '_blank');
+    }
+
+    function generateOrderText(order){
+      let t = `*Pesanan dari ${order.customer}*%0A*No:* ${order.phone}%0A*Alamat:* ${order.addr || '-'}%0A%0A`;
+      order.items.forEach(it => { t += `${it.qty}x ${it.name} - ${money(it.price)}%0A`; });
+      t += `%0A*Subtotal:* ${money(order.subtotal)}%0A%0A_Terima kasih!_`;
+      return t;
+    }
+
+    function openWhatsApp(){
+      const text = encodeURIComponent('Halo Jago Cock! Saya ingin tahu menu & memesan.');
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + text, '_blank');
+    }
+
+    function showToast(msg){
+      const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block';
+      setTimeout(()=>{ t.style.display = 'none'; }, 2000);
+    }
+
+    // init
+    renderMenu(); renderCart();
+  </script>
+</body>
+</html>
